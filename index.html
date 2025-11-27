@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menthe Fraîche de Tunisie - Qualité Premium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0f4c3a 0%, #1a7a5e 100%);
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.5rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #0f4c3a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "🌿";
+            animation: rotate 3s ease-in-out infinite;
+        }
+
+        @keyframes rotate {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(15deg); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #0f4c3a;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #25a77d;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(37, 167, 125, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(37, 167, 125, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            color: white;
+            animation: fadeInLeft 1s ease;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #0f4c3a;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            background: #25a77d;
+            color: white;
+        }
+
+        .hero-image {
+            animation: fadeInRight 1s ease;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .mint-circle {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #25a77d, #1a7a5e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: pulse 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .features {
+            background: white;
+            padding: 6rem 2rem;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #0f4c3a;
+            margin-bottom: 4rem;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f8fff9 0%, #e8f5f0 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1s ease;
+            animation-fill-mode: both;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.2s; }
+        .feature-card:nth-child(2) { animation-delay: 0.4s; }
+        .feature-card:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(37, 167, 125, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #0f4c3a;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .contact {
+            background: linear-gradient(135deg, #0f4c3a 0%, #1a7a5e 100%);
+            padding: 6rem 2rem;
+            color: white;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-item-icon {
+            font-size: 2.5rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .products {
+            background: linear-gradient(135deg, #f0f9f4 0%, #e0f2ea 100%);
+            padding: 6rem 2rem;
+        }
+
+        .products-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1s ease;
+            animation-fill-mode: both;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(37, 167, 125, 0.3);
+        }
+
+        .product-image {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: swing 2s ease-in-out infinite;
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .product-card h3 {
+            color: #0f4c3a;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #25a77d;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-button {
+            background: linear-gradient(135deg, #25a77d, #1a7a5e);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .product-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(37, 167, 125, 0.4);
+        }
+
+        .benefits {
+            background: white;
+            padding: 6rem 2rem;
+        }
+
+        .benefits-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f8fff9 0%, #e8f5f0 100%);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .benefit-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefit-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .benefit-item h3 {
+            color: #0f4c3a;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .benefit-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .testimonials {
+            background: linear-gradient(135deg, #0f4c3a 0%, #1a7a5e 100%);
+            padding: 6rem 2rem;
+            color: white;
+        }
+
+        .testimonials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 2.5rem;
+            border-radius: 20px;
+            transition: all 0.3s;
+            animation: fadeIn 1s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .stars {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #25a77d;
+        }
+
+        .about-seller {
+            background: white;
+            padding: 6rem 2rem;
+            overflow: hidden;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .seller-content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .seller-image-wrapper {
+            position: relative;
+            animation: fadeInLeft 1s ease;
+        }
+
+        .seller-image-placeholder {
+            width: 100%;
+            max-width: 400px;
+            height: 450px;
+            background: linear-gradient(135deg, #e8f5f0 0%, #d0ebe0 100%);
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            border: 4px dashed #25a77d;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .seller-image-placeholder::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(37, 167, 125, 0.1) 0%, transparent 70%);
+            animation: rotate-gradient 10s linear infinite;
+        }
+
+        @keyframes rotate-gradient {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .seller-image-placeholder:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 70px rgba(37, 167, 125, 0.25);
+        }
+
+        .placeholder-icon {
+            font-size: 8rem;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+            animation: float 3s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        .image-note {
+            color: #0f4c3a;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .seller-badge {
+            position: absolute;
+            bottom: 20px;
+            right: -10px;
+            background: linear-gradient(135deg, #25a77d, #1a7a5e);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(37, 167, 125, 0.4);
+            animation: slideInRight 1s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .badge-icon {
+            background: white;
+            color: #25a77d;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .seller-info {
+            animation: fadeInRight 1s ease;
+        }
+
+        .seller-name {
+            font-size: 2.5rem;
+            color: #0f4c3a;
+            margin-bottom: 0.5rem;
+        }
+
+        .seller-title {
+            font-size: 1.3rem;
+            color: #25a77d;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .seller-description {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .seller-description p {
+            margin-bottom: 1.5rem;
+        }
+
+        .seller-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e8f5f0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f8fff9 0%, #e8f5f0 100%);
+            border-radius: 15px;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease;
+            animation-fill-mode: both;
+        }
+
+        .stat-item:nth-child(1) { animation-delay: 0.2s; }
+        .stat-item:nth-child(2) { animation-delay: 0.4s; }
+        .stat-item:nth-child(3) { animation-delay: 0.6s; }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(37, 167, 125, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #25a77d;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #0f4c3a;
+            font-weight: 500;
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .mint-circle {
+                width: 300px;
+                height: 300px;
+                font-size: 10rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .seller-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .seller-image-placeholder {
+                /* max-width: 100%; */
+                height: 400px;
+                margin: 0 auto;
+            }
+
+            .seller-name {
+                font-size: 2rem;
+            }
+
+            .seller-stats {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">Menthe Tunisie</div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#produits">Produits</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Menthe Fraîche de Tunisie</h1>
+                <p>Découvrez la meilleure qualité de menthe cultivée sous le soleil tunisien. Fraîcheur et arôme authentique garantis.</p>
+                <a href="#contact" class="cta-button">Commander Maintenant</a>
+            </div>
+            <div class="hero-image">
+                <div class="mint-circle">🌿</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="produits" class="features">
+        <div class="features-container">
+            <h2 class="section-title">Pourquoi Choisir Notre Menthe?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌱</div>
+                    <h3>100% Naturelle</h3>
+                    <p>Cultivée sans pesticides ni produits chimiques, notre menthe est entièrement biologique et respectueuse de l'environnement.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>Fraîcheur Garantie</h3>
+                    <p>Cueillie le jour même et livrée rapidement pour préserver toute sa fraîcheur et son arôme incomparable.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🇹🇳</div>
+                    <h3>Qualité Tunisienne</h3>
+                    <p>Cultivée avec passion par des agriculteurs locaux, notre menthe reflète la tradition et le savoir-faire tunisien.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products">
+        <div class="products-container">
+            <h2 class="section-title">Nos Produits</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">🌿</div>
+                    <h3>Menthe Fraîche</h3>
+                    <p class="product-description">Bouquets de menthe fraîchement cueillie, parfaits pour le thé à la menthe traditionnel.</p>
+                    <button class="product-button">Commander</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🍃</div>
+                    <h3>Menthe Séchée</h3>
+                    <p class="product-description">Menthe séchée naturellement, conservant tous ses arômes pour une utilisation toute l'année.</p>
+                    <button class="product-button">Commander</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🌱</div>
+                    <h3>Plants de Menthe</h3>
+                    <p class="product-description">Plants de menthe en pot, cultivez votre propre menthe fraîche à la maison.</p>
+                    <button class="product-button">Commander</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">💧</div>
+                    <h3>Huile de Menthe</h3>
+                    <p class="product-description">Huile essentielle de menthe pure, extraite de nos cultures biologiques.</p>
+                    <button class="product-button">Commander</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <div class="benefits-container">
+            <h2 class="section-title">Les Bienfaits de la Menthe</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">💚</div>
+                    <h3>Digestion</h3>
+                    <p>Facilite la digestion et soulage les troubles intestinaux naturellement</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🧘</div>
+                    <h3>Relaxation</h3>
+                    <p>Apaise le stress et favorise la détente grâce à ses propriétés calmantes</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🌬️</div>
+                    <h3>Respiration</h3>
+                    <p>Dégage les voies respiratoires et rafraîchit l'haleine efficacement</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Énergie</h3>
+                    <p>Stimule naturellement l'énergie et améliore la concentration</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-seller">
+        <div class="about-container">
+            <h2 class="section-title">Votre Producteur de Menthe</h2>
+            <div class="seller-content">
+                <div class="seller-image-wrapper">
+                    <div class="seller-image-placeholder">
+                        <div class="placeholder-icon">👨‍🌾</div>
+                        <p class="image-note"><img src="chmakh.jfif" alt=""></p>
+                    </div>
+                    <div class="seller-badge">  
+                        <span class="badge-icon">✓</span>
+                        <span>Producteur Certifié</span>
+                    </div>
+                </div>
+                <div class="seller-info">
+                    <h3 class="seller-name">Chmakhhh</h3>
+                    <p class="seller-title">ye mna3na3</p>
+                    <div class="seller-description">
+                        <p>Bonjour ! Je m'appelle Amine et je cultive de la menthe depuis plus de deux décennies. Ma passion pour l'agriculture biologique et mon engagement envers la qualité m'ont poussé à créer cette entreprise familiale.</p>
+                        
+                        <p>Chaque matin, je me lève avec le soleil pour prendre soin de mes plants de menthe avec amour et dévouement. J'utilise uniquement des méthodes naturelles, sans aucun produit chimique, pour vous garantir une menthe pure et saine.</p>
+                        
+                        <p>Ma philosophie est simple : offrir à mes clients la même qualité de menthe que celle que je cultive pour ma propre famille. Chaque bouquet est cueilli à la main au moment optimal pour préserver toute sa fraîcheur et son arôme.</p>
+                        
+                        <p>Aujourd'hui, je suis fier de partager le fruit de mon travail avec vous et de perpétuer la tradition tunisienne du thé à la menthe authentique.</p>
+                    </div>
+                    <div class="seller-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">20+</div>
+                            <div class="stat-label">Années d'Expérience</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">5000+</div>
+                            <div class="stat-label">Clients Satisfaits</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Bio & Naturel</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="testimonials-container">
+            <h2 class="section-title">Ce Que Disent Nos Clients</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"La meilleure menthe que j'ai jamais achetée ! Fraîche, aromatique et parfaite pour mon thé quotidien."</p>
+                    <p class="testimonial-author">- Amira, Tunis</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Livraison rapide et qualité exceptionnelle. Je recommande vivement à tous les amateurs de menthe !"</p>
+                    <p class="testimonial-author">- Mohamed, Sousse</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"100% naturelle comme promis. On sent vraiment la différence avec la menthe du supermarché."</p>
+                    <p class="testimonial-author">- Leila, Sfax</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="contact-container">
+            <h2>Contactez-Nous</h2>
+            <p>Commandez dès maintenant votre menthe fraîche de qualité supérieure</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-item-icon">📱</div>
+                    <strong>Téléphone</strong>
+                    <span>+216 XX XXX XXX</span>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">📧</div>
+                    <strong>Email</strong>
+                    <span>contact@menthe-tunisie.tn</span>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">📍</div>
+                    <strong>Localisation</strong>
+                    <span>Tunis, Tunisie</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 Menthe Tunisie. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>
